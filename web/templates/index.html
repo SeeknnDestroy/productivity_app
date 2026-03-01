@@ -39,17 +39,85 @@
           <button type="submit">Inbox'a Ekle</button>
         </form>
 
-        <ul id="inbox-list" class="inbox_list"></ul>
+        <ul id="inbox-list" class="entity_list"></ul>
+      </section>
+
+      <section class="grid_2">
+        <article class="panel">
+          <header class="panel_header">
+            <h2>Projeler (PARA)</h2>
+            <p>Aktif projeleri takip et, durumunu guncelle.</p>
+          </header>
+          <form id="project-form" class="stack">
+            <label>
+              Proje adi
+              <input id="project-name" type="text" required maxlength="240" placeholder="Orn: V1 onboarding" />
+            </label>
+            <label>
+              Hedef tarih
+              <input id="project-target-date" type="date" />
+            </label>
+            <button type="submit">Proje Ekle</button>
+          </form>
+          <ul id="project-list" class="entity_list"></ul>
+        </article>
+
+        <article class="panel">
+          <header class="panel_header">
+            <h2>Task Planlama</h2>
+            <p>Oncelik, durum ve timebox ile net bir akis kur.</p>
+          </header>
+          <form id="task-form" class="stack">
+            <label>
+              Task
+              <input id="task-title" type="text" required maxlength="240" placeholder="Orn: Landing hero metnini bitir" />
+            </label>
+            <div class="grid_2_inner">
+              <label>
+                Oncelik
+                <select id="task-priority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+              <label>
+                Son tarih
+                <input id="task-due-date" type="date" />
+              </label>
+            </div>
+            <label>
+              Proje
+              <select id="task-project-id">
+                <option value="">Projeye baglama (opsiyonel)</option>
+              </select>
+            </label>
+            <button type="submit">Task Ekle</button>
+          </form>
+
+          <label>
+            Durum filtresi
+            <select id="task-status-filter">
+              <option value="">Tum taskler</option>
+              <option value="todo">Todo</option>
+              <option value="doing">Doing</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+
+          <ul id="task-list" class="entity_list"></ul>
+        </article>
       </section>
     </main>
+
     <template id="inbox-item-template">
-      <li class="inbox_item">
+      <li class="entity_item">
         <div>
-          <h3 class="inbox_title"></h3>
-          <p class="inbox_note"></p>
-          <small class="inbox_meta"></small>
+          <h3 class="entity_title"></h3>
+          <p class="entity_note"></p>
+          <small class="entity_meta"></small>
         </div>
-        <div class="clarify_controls">
+        <div class="action_row">
           <select class="clarify_target">
             <option value="task">Task</option>
             <option value="project">Project</option>
@@ -59,6 +127,38 @@
         </div>
       </li>
     </template>
+
+    <template id="project-item-template">
+      <li class="entity_item">
+        <div>
+          <h3 class="entity_title"></h3>
+          <small class="entity_meta"></small>
+        </div>
+        <div class="action_row">
+          <select class="project_status">
+            <option value="active">Active</option>
+            <option value="paused">Paused</option>
+            <option value="completed">Completed</option>
+          </select>
+          <button class="project_update_button" type="button">Guncelle</button>
+        </div>
+      </li>
+    </template>
+
+    <template id="task-item-template">
+      <li class="entity_item">
+        <div>
+          <h3 class="entity_title"></h3>
+          <small class="entity_meta"></small>
+        </div>
+        <div class="task_buttons">
+          <button class="task_doing_button" type="button">Doing</button>
+          <button class="task_done_button" type="button">Done</button>
+          <button class="task_timebox_button" type="button">30dk Timebox</button>
+        </div>
+      </li>
+    </template>
+
     <script src="/static/js/app.js"></script>
   </body>
 </html>
