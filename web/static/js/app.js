@@ -17,6 +17,9 @@ const selectors = {
   habitFormElement: document.getElementById("habit-form"),
   habitListElement: document.getElementById("habit-list"),
   habitTemplateElement: document.getElementById("habit-item-template"),
+  seedDemoButtonElement: document.getElementById("seed-demo-button"),
+  seedEmptyButtonElement: document.getElementById("seed-empty-button"),
+  resetButtonElement: document.getElementById("reset-button"),
 };
 
 const state = {
@@ -402,6 +405,48 @@ selectors.habitFormElement.addEventListener("submit", async (event) => {
       body: { name, frequency },
     });
     selectors.habitFormElement.reset();
+    await loadAll();
+  } catch (error) {
+    window.alert(error.message);
+  }
+});
+
+selectors.seedDemoButtonElement.addEventListener("click", async () => {
+  try {
+    const result = await request({
+      url: "/api/v1/system/seed",
+      method: "POST",
+      body: { mode: "demo" },
+    });
+    window.alert(result.message);
+    await loadAll();
+  } catch (error) {
+    window.alert(error.message);
+  }
+});
+
+selectors.seedEmptyButtonElement.addEventListener("click", async () => {
+  try {
+    const result = await request({
+      url: "/api/v1/system/seed",
+      method: "POST",
+      body: { mode: "empty" },
+    });
+    window.alert(result.message);
+    await loadAll();
+  } catch (error) {
+    window.alert(error.message);
+  }
+});
+
+selectors.resetButtonElement.addEventListener("click", async () => {
+  try {
+    const result = await request({
+      url: "/api/v1/system/reset",
+      method: "POST",
+      body: {},
+    });
+    window.alert(result.message);
     await loadAll();
   } catch (error) {
     window.alert(error.message);

@@ -1,0 +1,26 @@
+{
+  "areas": [
+    {"name": "Saglik", "description": "Enerji, uyku ve spor"},
+    {"name": "Kariyer", "description": "Is ve urun gelisimi"}
+  ],
+  "projects": [
+    {"name": "Productivity App V1", "area_name": "Kariyer", "status": "active", "target_date": "2026-04-15"},
+    {"name": "Haftalik Fitness Rutini", "area_name": "Saglik", "status": "active", "target_date": "2026-03-31"}
+  ],
+  "tasks": [
+    {"title": "Dashboard kartlarini iyilestir", "project_name": "Productivity App V1", "priority": "high", "status": "doing", "due_date": "2026-03-04"},
+    {"title": "API testlerini tamamla", "project_name": "Productivity App V1", "priority": "medium", "status": "todo", "due_date": "2026-03-06"},
+    {"title": "Haftalik squat planini olustur", "project_name": "Haftalik Fitness Rutini", "priority": "medium", "status": "todo", "due_date": "2026-03-03"}
+  ],
+  "resources": [
+    {"title": "Deep Work Ozeti", "kind": "article", "link_or_path": "https://example.com/deep-work", "tags": ["odak", "uretim"]}
+  ],
+  "inbox_items": [
+    {"title": "Nisan hedeflerini planla", "note": "Haftalik sprintlere bol"},
+    {"title": "Yeni not alma akisini dene", "note": "PARA klasorleriyle uyumlu olsun"}
+  ],
+  "habits": [
+    {"name": "20 dk derin calisma", "frequency": "daily", "checkin_dates": ["2026-02-26", "2026-02-27", "2026-02-28"]},
+    {"name": "Aksam yuruyusu", "frequency": "daily", "checkin_dates": ["2026-02-25", "2026-02-27"]}
+  ]
+}
