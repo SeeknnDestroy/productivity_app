@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from sqlite3 import IntegrityError
 from typing import Any
 
@@ -119,7 +119,7 @@ def get_habit_summary(params: dict[str, Any]) -> dict[str, Any]:
             }
         )
 
-    return {"generated_at": datetime.utcnow().isoformat(), "items": summary_items}
+    return {"generated_at": datetime.now(timezone.utc).isoformat(), "items": summary_items}
 
 
 def calculate_streaks(params: dict[str, Any]) -> dict[str, int]:
