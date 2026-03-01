@@ -127,6 +127,30 @@
           <ul id="task-list" class="entity_list"></ul>
         </article>
       </section>
+
+      <section class="panel">
+        <header class="panel_header">
+          <h2>Aliskanlik Takibi</h2>
+          <p>Gorev disi ritmini koru, streak'i buyut.</p>
+        </header>
+
+        <form id="habit-form" class="stack_inline">
+          <label>
+            Aliskanlik
+            <input id="habit-name" type="text" required maxlength="180" placeholder="Orn: 20 dk derin calisma" />
+          </label>
+          <label>
+            Siklik
+            <select id="habit-frequency">
+              <option value="daily" selected>Gunluk</option>
+              <option value="weekly">Haftalik</option>
+            </select>
+          </label>
+          <button type="submit">Aliskanlik Ekle</button>
+        </form>
+
+        <ul id="habit-list" class="entity_list"></ul>
+      </section>
     </main>
 
     <template id="inbox-item-template">
@@ -174,6 +198,18 @@
           <button class="task_doing_button" type="button">Doing</button>
           <button class="task_done_button" type="button">Done</button>
           <button class="task_timebox_button" type="button">30dk Timebox</button>
+        </div>
+      </li>
+    </template>
+
+    <template id="habit-item-template">
+      <li class="entity_item">
+        <div>
+          <h3 class="entity_title"></h3>
+          <small class="entity_meta"></small>
+        </div>
+        <div class="task_buttons">
+          <button class="habit_checkin_button" type="button">Bugun Check-in</button>
         </div>
       </li>
     </template>

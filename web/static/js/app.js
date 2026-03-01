@@ -14,6 +14,9 @@ const selectors = {
   trendChartElement: document.getElementById("trend-chart"),
   reviewTitleElement: document.getElementById("review-title"),
   reviewChecklistElement: document.getElementById("review-checklist"),
+  habitFormElement: document.getElementById("habit-form"),
+  habitListElement: document.getElementById("habit-list"),
+  habitTemplateElement: document.getElementById("habit-item-template"),
 };
 
 const state = {
@@ -22,6 +25,7 @@ const state = {
   tasks: [],
   dashboard: null,
   reviewSummary: null,
+  habitSummary: [],
   trendChart: null,
 };
 
@@ -249,6 +253,37 @@ const renderTasks = () => {
   });
 };
 
+const renderHabits = () => {
+  selectors.habitListElement.innerHTML = "";
+  if (!state.habitSummary.length) {
+    selectors.habitListElement.innerHTML = "<li>Aliskanlik yok.</li>";
+    return;
+  }
+
+  state.habitSummary.forEach((habit) => {
+    const habitFragment = selectors.habitTemplateElement.content.cloneNode(true);
+    habitFragment.querySelector(".entity_title").textContent = habit.name;
+    habitFragment.querySelector(
+      ".entity_meta"
+    ).textContent = `Siklik: ${habit.frequency} | Seri: ${habit.current_streak} | En iyi: ${habit.longest_streak} | Haftalik oran: %${habit.weekly_completion_rate}`;
+
+    habitFragment.querySelector(".habit_checkin_button").addEventListener("click", async () => {
+      try {
+        await request({
+          url: `/api/v1/habits/${habit.habit_id}/checkins`,
+          method: "POST",
+          body: {},
+        });
+        await loadAll();
+      } catch (error) {
+        window.alert(error.message);
+      }
+    });
+
+    selectors.habitListElement.appendChild(habitFragment);
+  });
+};
+
 const loadDashboard = async () => {
   [state.dashboard, state.reviewSummary] = await Promise.all([
     request({ url: "/api/v1/dashboard/overview" }),
@@ -276,9 +311,15 @@ const loadTasks = async () => {
   renderTasks();
 };
 
+const loadHabits = async () => {
+  const summary = await request({ url: "/api/v1/habits/summary" });
+  state.habitSummary = summary.items || [];
+  renderHabits();
+};
+
 const loadAll = async () => {
   try {
-    await Promise.all([loadDashboard(), loadInbox(), loadProjects(), loadTasks()]);
+    await Promise.all([loadDashboard(), loadInbox(), loadProjects(), loadTasks(), loadHabits()]);
   } catch (error) {
     window.alert(error.message);
   }
@@ -342,6 +383,25 @@ selectors.taskFormElement.addEventListener("submit", async (event) => {
       },
     });
     selectors.taskFormElement.reset();
+    await loadAll();
+  } catch (error) {
+    window.alert(error.message);
+  }
+});
+
+selectors.habitFormElement.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const name = document.getElementById("habit-name").value.trim();
+  const frequency = document.getElementById("habit-frequency").value;
+  if (!name) return;
+
+  try {
+    await request({
+      url: "/api/v1/habits",
+      method: "POST",
+      body: { name, frequency },
+    });
+    selectors.habitFormElement.reset();
     await loadAll();
   } catch (error) {
     window.alert(error.message);
