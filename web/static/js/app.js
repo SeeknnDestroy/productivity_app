@@ -10,12 +10,19 @@ const selectors = {
   taskTemplateElement: document.getElementById("task-item-template"),
   taskStatusFilterElement: document.getElementById("task-status-filter"),
   taskProjectSelectElement: document.getElementById("task-project-id"),
+  dashboardCardsElement: document.getElementById("dashboard-cards"),
+  trendChartElement: document.getElementById("trend-chart"),
+  reviewTitleElement: document.getElementById("review-title"),
+  reviewChecklistElement: document.getElementById("review-checklist"),
 };
 
 const state = {
   inboxItems: [],
   projects: [],
   tasks: [],
+  dashboard: null,
+  reviewSummary: null,
+  trendChart: null,
 };
 
 const handleError = async (response) => {
@@ -46,6 +53,74 @@ const formatDate = (isoValue) => {
   const parsed = new Date(isoValue);
   if (Number.isNaN(parsed.valueOf())) return isoValue;
   return parsed.toLocaleDateString("tr-TR", { dateStyle: "short" });
+};
+
+const renderDashboardCards = () => {
+  selectors.dashboardCardsElement.innerHTML = "";
+  if (!state.dashboard?.cards?.length) {
+    selectors.dashboardCardsElement.innerHTML = "<p>Metrik yok.</p>";
+    return;
+  }
+
+  state.dashboard.cards.forEach((card) => {
+    const cardElement = document.createElement("article");
+    cardElement.className = "metric_card";
+    cardElement.innerHTML = `<p>${card.label}</p><strong>${card.value}</strong>`;
+    selectors.dashboardCardsElement.appendChild(cardElement);
+  });
+};
+
+const renderTrendChart = () => {
+  if (!window.Chart || !selectors.trendChartElement) return;
+  const trendPoints = state.dashboard?.weekly_trend || [];
+  const labels = trendPoints.map((point) => formatDate(point.date));
+  const values = trendPoints.map((point) => point.count);
+
+  if (state.trendChart) {
+    state.trendChart.destroy();
+  }
+
+  state.trendChart = new window.Chart(selectors.trendChartElement, {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        {
+          label: "Check-in",
+          data: values,
+          borderColor: "#0f766e",
+          backgroundColor: "#0f766e33",
+          tension: 0.32,
+          fill: true,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, ticks: { precision: 0 } },
+      },
+    },
+  });
+};
+
+const renderReviewSummary = () => {
+  selectors.reviewChecklistElement.innerHTML = "";
+  if (!state.reviewSummary) {
+    selectors.reviewTitleElement.textContent = "Review verisi yok.";
+    return;
+  }
+
+  selectors.reviewTitleElement.textContent = `${state.reviewSummary.week_key} | Tamamlanma: %${state.reviewSummary.completion_rate} | Geciken: ${state.reviewSummary.overdue_count}`;
+
+  state.reviewSummary.checklist.forEach((checkItem) => {
+    const lineItem = document.createElement("li");
+    lineItem.className = "entity_item";
+    lineItem.innerHTML = `<strong>${checkItem.label}</strong><small class="entity_meta">${checkItem.value}</small>`;
+    selectors.reviewChecklistElement.appendChild(lineItem);
+  });
 };
 
 const renderInboxItems = () => {
@@ -149,12 +224,12 @@ const renderTasks = () => {
 
     itemFragment.querySelector(".task_doing_button").addEventListener("click", async () => {
       await request({ url: `/api/v1/tasks/${item.id}`, method: "PATCH", body: { status: "doing" } });
-      await loadTasks();
+      await loadAll();
     });
 
     itemFragment.querySelector(".task_done_button").addEventListener("click", async () => {
       await request({ url: `/api/v1/tasks/${item.id}`, method: "PATCH", body: { status: "done" } });
-      await loadTasks();
+      await loadAll();
     });
 
     itemFragment.querySelector(".task_timebox_button").addEventListener("click", async () => {
@@ -167,11 +242,21 @@ const renderTasks = () => {
           estimated_minutes: 30,
         },
       });
-      await loadTasks();
+      await loadAll();
     });
 
     selectors.taskListElement.appendChild(itemFragment);
   });
+};
+
+const loadDashboard = async () => {
+  [state.dashboard, state.reviewSummary] = await Promise.all([
+    request({ url: "/api/v1/dashboard/overview" }),
+    request({ url: "/api/v1/review/weekly" }),
+  ]);
+  renderDashboardCards();
+  renderTrendChart();
+  renderReviewSummary();
 };
 
 const loadInbox = async () => {
@@ -193,7 +278,7 @@ const loadTasks = async () => {
 
 const loadAll = async () => {
   try {
-    await Promise.all([loadInbox(), loadProjects(), loadTasks()]);
+    await Promise.all([loadDashboard(), loadInbox(), loadProjects(), loadTasks()]);
   } catch (error) {
     window.alert(error.message);
   }
@@ -212,7 +297,7 @@ selectors.inboxFormElement.addEventListener("submit", async (event) => {
       body: { title, note: note || null },
     });
     selectors.inboxFormElement.reset();
-    await loadInbox();
+    await loadAll();
   } catch (error) {
     window.alert(error.message);
   }
@@ -231,7 +316,7 @@ selectors.projectFormElement.addEventListener("submit", async (event) => {
       body: { name, target_date: targetDate || null },
     });
     selectors.projectFormElement.reset();
-    await loadProjects();
+    await loadAll();
   } catch (error) {
     window.alert(error.message);
   }
@@ -257,7 +342,7 @@ selectors.taskFormElement.addEventListener("submit", async (event) => {
       },
     });
     selectors.taskFormElement.reset();
-    await loadTasks();
+    await loadAll();
   } catch (error) {
     window.alert(error.message);
   }

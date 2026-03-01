@@ -23,6 +23,25 @@
 
       <section class="panel">
         <header class="panel_header">
+          <h2>Dashboard</h2>
+          <p>Bugun ve hafta perspektifinde temel metrikler.</p>
+        </header>
+        <div id="dashboard-cards" class="card_grid"></div>
+        <div class="grid_2">
+          <article class="subpanel">
+            <h3>Son 7 Gun Aliskanlik Trendi</h3>
+            <canvas id="trend-chart" height="180"></canvas>
+          </article>
+          <article class="subpanel">
+            <h3>Haftalik Review</h3>
+            <p id="review-title" class="entity_meta"></p>
+            <ul id="review-checklist" class="entity_list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <header class="panel_header">
           <h2>Inbox Capture</h2>
           <p>Fikirleri topla, sonra task/project/resource olarak netlestir.</p>
         </header>
@@ -159,6 +178,7 @@
       </li>
     </template>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="/static/js/app.js"></script>
   </body>
 </html>
