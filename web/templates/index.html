@@ -3,14 +3,62 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Productivity App</title>
+    <title>Momentum Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/static/css/app.css" />
   </head>
   <body>
-    <main class="shell">
-      <h1>Productivity App</h1>
-      <p>V1 hazirlaniyor...</p>
+    <div class="atmosphere"></div>
+    <main class="layout">
+      <section class="hero">
+        <p class="kicker">PARA + Haftalik Review</p>
+        <h1>Momentum Studio</h1>
+        <p class="subtext">Hizli capture, netlestirme ve hareket odakli calisma paneli.</p>
+      </section>
+
+      <section class="panel">
+        <header class="panel_header">
+          <h2>Inbox Capture</h2>
+          <p>Fikirleri topla, sonra task/project/resource olarak netlestir.</p>
+        </header>
+
+        <form id="inbox-form" class="stack">
+          <label>
+            Baslik
+            <input id="inbox-title" type="text" required maxlength="240" placeholder="Orn: Q2 landing page fikirleri" />
+          </label>
+          <label>
+            Not
+            <textarea id="inbox-note" maxlength="2000" placeholder="Kisa not..."></textarea>
+          </label>
+          <button type="submit">Inbox'a Ekle</button>
+        </form>
+
+        <ul id="inbox-list" class="inbox_list"></ul>
+      </section>
     </main>
+    <template id="inbox-item-template">
+      <li class="inbox_item">
+        <div>
+          <h3 class="inbox_title"></h3>
+          <p class="inbox_note"></p>
+          <small class="inbox_meta"></small>
+        </div>
+        <div class="clarify_controls">
+          <select class="clarify_target">
+            <option value="task">Task</option>
+            <option value="project">Project</option>
+            <option value="resource">Resource</option>
+          </select>
+          <button class="clarify_button" type="button">Netlestir</button>
+        </div>
+      </li>
+    </template>
     <script src="/static/js/app.js"></script>
   </body>
 </html>
