@@ -16,20 +16,20 @@ Turkce arayuzlu, `PARA + Haftalik Gozden Gecirme` temelli bir verimlilik sistemi
 - Backend: FastAPI + Pydantic + sqlite3
 - Frontend: Server-rendered HTML + Vanilla JS + Chart.js
 - Veritabani: SQLite (`data/app.db`)
+- Paket ve ortam yonetimi: `uv`
 - Test: pytest + FastAPI TestClient
 
 ## Kurulum
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+uv python install 3.11
+uv sync --dev
 ```
 
 ## Uygulamayi Calistirma
 
 ```bash
-uvicorn app.main:app --reload
+uv run uvicorn app.main:app --reload
 ```
 
 Uygulama: [http://127.0.0.1:8000](http://127.0.0.1:8000)
@@ -37,7 +37,17 @@ Uygulama: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 ## Testler
 
 ```bash
-pytest -q
+uv run pytest -q
+```
+
+## Runtime Notlari
+
+- Proje `Python 3.11` ile calisir. Repo kokundeki `.python-version` dosyasi bu runtime'ı sabitler.
+- Destructive sistem endpoint'leri varsayilan olarak kapalidir.
+- Demo veri yuklemek veya reset yapmak gerekiyorsa uygulamayi su sekilde baslatin:
+
+```bash
+PRODUCTIVITY_ENABLE_SYSTEM_MUTATIONS=1 uv run uvicorn app.main:app --reload
 ```
 
 ## API Ozeti
@@ -73,6 +83,7 @@ pytest -q
 
 ## Seed ve Reset
 
+- Asagidaki istekler icin uygulama `PRODUCTIVITY_ENABLE_SYSTEM_MUTATIONS=1` ile baslatilmis olmalidir.
 - Demo verisi yuklemek icin:
 
 ```bash
