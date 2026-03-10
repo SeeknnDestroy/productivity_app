@@ -7,6 +7,8 @@ from typing import Any
 
 from app.repositories.common import row_to_dict, rows_to_dicts
 
+ALLOWED_PROJECT_UPDATE_FIELDS = frozenset({"name", "area_id", "status", "target_date"})
+
 
 def create_area(params: dict[str, Any]) -> dict[str, Any]:
     connection = params["connection"]
@@ -107,6 +109,8 @@ def update_project(params: dict[str, Any]) -> dict[str, Any] | None:
 
     if not changes:
         return get_project_by_id({"connection": connection, "project_id": project_id})
+    if not set(changes).issubset(ALLOWED_PROJECT_UPDATE_FIELDS):
+        return None
 
     set_clauses: list[str] = []
     values: list[Any] = []

@@ -8,6 +8,7 @@ import sqlite3
 from app.core.errors import AppError
 from app.repositories.para_repository import get_project_by_id
 from app.repositories.task_repository import (
+    ALLOWED_TASK_UPDATE_FIELDS,
     create_task,
     get_task_by_id,
     list_tasks,
@@ -71,6 +72,8 @@ def patch_task_item(params: dict[str, Any]) -> dict[str, Any]:
 
     if not isinstance(connection, sqlite3.Connection):
         raise AppError(error_code="invalid_connection", message="Veritabani baglantisi gecersiz.")
+    if not isinstance(payload, dict):
+        raise AppError(error_code="invalid_task_payload", message="Task guncelleme verisi gecersiz.")
 
     existing_task = get_task_by_id({"connection": connection, "task_id": task_id})
     if existing_task is None:
@@ -81,6 +84,13 @@ def patch_task_item(params: dict[str, Any]) -> dict[str, Any]:
         )
 
     changes = {key: value for key, value in payload.items() if value is not None}
+    invalid_fields = sorted(set(changes) - ALLOWED_TASK_UPDATE_FIELDS)
+    if invalid_fields:
+        raise AppError(
+            error_code="invalid_task_update_fields",
+            message="Task guncelleme alanlari gecersiz.",
+            details={"fields": invalid_fields},
+        )
     if "project_id" in changes and changes["project_id"] is not None:
         related_project = get_project_by_id({"connection": connection, "project_id": changes["project_id"]})
         if related_project is None:

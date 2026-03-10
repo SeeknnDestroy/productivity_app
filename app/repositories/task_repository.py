@@ -6,6 +6,8 @@ from typing import Any
 
 from app.repositories.common import row_to_dict, rows_to_dicts
 
+ALLOWED_TASK_UPDATE_FIELDS = frozenset({"title", "project_id", "priority", "status", "due_date"})
+
 
 def create_task(params: dict[str, Any]) -> dict[str, Any]:
     connection = params["connection"]
@@ -82,6 +84,8 @@ def update_task(params: dict[str, Any]) -> dict[str, Any] | None:
 
     if not changes:
         return get_task_by_id({"connection": connection, "task_id": task_id})
+    if not set(changes).issubset(ALLOWED_TASK_UPDATE_FIELDS):
+        return None
 
     set_clauses: list[str] = []
     values: list[Any] = []

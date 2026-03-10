@@ -7,6 +7,7 @@ import sqlite3
 
 from app.core.errors import AppError
 from app.repositories.para_repository import (
+    ALLOWED_PROJECT_UPDATE_FIELDS,
     area_exists,
     create_archive_event,
     create_area,
@@ -83,6 +84,8 @@ def patch_project_item(params: dict[str, Any]) -> dict[str, Any]:
 
     if not isinstance(connection, sqlite3.Connection):
         raise AppError(error_code="invalid_connection", message="Veritabani baglantisi gecersiz.")
+    if not isinstance(payload, dict):
+        raise AppError(error_code="invalid_project_payload", message="Proje guncelleme verisi gecersiz.")
 
     existing_project = get_project_by_id({"connection": connection, "project_id": project_id})
     if existing_project is None:
@@ -93,6 +96,13 @@ def patch_project_item(params: dict[str, Any]) -> dict[str, Any]:
         )
 
     changes = {key: value for key, value in payload.items() if value is not None}
+    invalid_fields = sorted(set(changes) - ALLOWED_PROJECT_UPDATE_FIELDS)
+    if invalid_fields:
+        raise AppError(
+            error_code="invalid_project_update_fields",
+            message="Proje guncelleme alanlari gecersiz.",
+            details={"fields": invalid_fields},
+        )
     if "area_id" in changes and not area_exists({"connection": connection, "area_id": changes["area_id"]}):
         raise AppError(
             error_code="area_not_found",
