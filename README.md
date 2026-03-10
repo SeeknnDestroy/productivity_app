@@ -1,56 +1,56 @@
 # Productivity App V1
 
-Turkce arayuzlu, `PARA + Haftalik Gozden Gecirme` temelli bir verimlilik sistemi.
+An English-first productivity system built around `PARA + Weekly Review`.
 
-## Ozellikler
+## Features
 
-- Inbox capture ve clarify akisi (`task`, `project`, `resource`)
-- PARA varlik yonetimi (`areas`, `projects`, `resources`, `archive`)
-- Task planlama (oncelik, durum, due date, timebox)
-- Haftalik review ozeti ve dashboard KPI kartlari
-- Aliskanlik takibi (gunluk check-in, current/longest streak, haftalik oran)
-- Demo seed ve bos reset modlari
+- Inbox capture and clarify flow (`task`, `project`, `resource`)
+- PARA entity management (`areas`, `projects`, `resources`, `archive`)
+- Task planning with priority, status, due date, and timeboxing
+- Weekly review summaries and dashboard KPI cards
+- Habit tracking with daily check-ins, current streak, longest streak, and weekly completion rate
+- Demo seed and clean reset flows
 
-## Teknoloji
+## Stack
 
 - Backend: FastAPI + Pydantic + sqlite3
 - Frontend: Server-rendered HTML + Vanilla JS + Chart.js
-- Veritabani: SQLite (`data/app.db`)
-- Paket ve ortam yonetimi: `uv`
+- Database: SQLite (`data/app.db`)
+- Environment and package management: `uv`
 - Test: pytest + FastAPI TestClient
 
-## Kurulum
+## Setup
 
 ```bash
 uv python install 3.11
 uv sync --dev
 ```
 
-## Uygulamayi Calistirma
+## Run
 
 ```bash
 uv run uvicorn app.main:app --reload
 ```
 
-Uygulama: [http://127.0.0.1:8000](http://127.0.0.1:8000)
+App URL: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 
-## Testler
+## Tests
 
 ```bash
 uv run pytest -q
 ```
 
-## Runtime Notlari
+## Runtime Notes
 
-- Proje `Python 3.11` ile calisir. Repo kokundeki `.python-version` dosyasi bu runtime'ı sabitler.
-- Destructive sistem endpoint'leri varsayilan olarak kapalidir.
-- Demo veri yuklemek veya reset yapmak gerekiyorsa uygulamayi su sekilde baslatin:
+- The project runs on `Python 3.11`. The `.python-version` file pins the expected runtime.
+- Destructive system endpoints are disabled by default.
+- If you need demo data or a full reset, start the app with:
 
 ```bash
 PRODUCTIVITY_ENABLE_SYSTEM_MUTATIONS=1 uv run uvicorn app.main:app --reload
 ```
 
-## API Ozeti
+## API Summary
 
 - Inbox
   - `POST /api/v1/inbox/items`
@@ -81,10 +81,10 @@ PRODUCTIVITY_ENABLE_SYSTEM_MUTATIONS=1 uv run uvicorn app.main:app --reload
   - `POST /api/v1/system/seed`
   - `POST /api/v1/system/reset`
 
-## Seed ve Reset
+## Seed and Reset
 
-- Asagidaki istekler icin uygulama `PRODUCTIVITY_ENABLE_SYSTEM_MUTATIONS=1` ile baslatilmis olmalidir.
-- Demo verisi yuklemek icin:
+- The app must be started with `PRODUCTIVITY_ENABLE_SYSTEM_MUTATIONS=1` before using the endpoints below.
+- To load demo data:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/v1/system/seed \
@@ -92,7 +92,7 @@ curl -X POST http://127.0.0.1:8000/api/v1/system/seed \
   -d '{"mode":"demo"}'
 ```
 
-- Bos baslangic:
+- To start from an empty state:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/v1/system/seed \
@@ -100,15 +100,15 @@ curl -X POST http://127.0.0.1:8000/api/v1/system/seed \
   -d '{"mode":"empty"}'
 ```
 
-- Tum veriyi sifirlama:
+- To reset all data:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/v1/system/reset
 ```
 
-## Yol Haritasi (V2)
+## Roadmap (V2)
 
-- Google Drive senkronizasyonu
-- AI destekli haftalik ozet ve oncelik onerileri
-- Takvim entegrasyonlari
-- Multi-user kimlik dogrulama
+- Google Drive synchronization
+- AI-assisted weekly summaries and prioritization suggestions
+- Calendar integrations
+- Multi-user authentication

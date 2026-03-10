@@ -1,7 +1,7 @@
 [project]
 name = "productivity-app"
 version = "0.1.0"
-description = "Turkce arayuzlu, PARA ve haftalik gozden gecirme temelli verimlilik sistemi."
+description = "FastAPI productivity system built around PARA and weekly review."
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [
