@@ -34,7 +34,6 @@ def create_habit_item(params: dict[str, Any]) -> dict[str, Any]:
             error_code="habit_name_conflict",
             message="Bu isimde bir aliskanlik zaten var.",
             status_code=status.HTTP_409_CONFLICT,
-            details={"reason": str(exc)},
         ) from exc
 
     return normalize_habit({"habit": habit_item})
@@ -76,7 +75,6 @@ def create_checkin_item(params: dict[str, Any]) -> dict[str, Any]:
             error_code="habit_checkin_conflict",
             message="Bu gun icin check-in zaten mevcut.",
             status_code=status.HTTP_409_CONFLICT,
-            details={"reason": str(exc)},
         ) from exc
 
     return checkin_item

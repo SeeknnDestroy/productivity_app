@@ -35,6 +35,7 @@ def test_habit_summary_and_conflict(client):
 
     duplicate_response = client.post(f"/api/v1/habits/{habit_id}/checkins", json={"checkin_date": "2026-03-01"})
     assert duplicate_response.status_code == 409
+    assert duplicate_response.json()["details"] == {}
 
     summary_response = client.get("/api/v1/habits/summary")
     assert summary_response.status_code == 200

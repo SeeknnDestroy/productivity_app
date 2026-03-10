@@ -6,9 +6,11 @@ from pathlib import Path
 from typing import Any
 
 from app.core.errors import AppError
+from app.core.settings import ensure_system_mutations_enabled
 
 
 def reset_data(params: dict[str, Any]) -> None:
+    ensure_system_mutations_enabled()
     connection = params["connection"]
     connection.execute("DELETE FROM habit_checkins")
     connection.execute("DELETE FROM habits")
@@ -23,6 +25,7 @@ def reset_data(params: dict[str, Any]) -> None:
 
 
 def seed_data(params: dict[str, Any]) -> dict[str, str]:
+    ensure_system_mutations_enabled()
     connection = params["connection"]
     mode = params.get("mode") or "demo"
 
